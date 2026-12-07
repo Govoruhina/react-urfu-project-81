@@ -1,3 +1,4 @@
+[![Node CI](https://github.com/Govoruhina/react-urfu-project-81/actions/workflows/ci.yml/badge.svg)](https://github.com/Govoruhina/react-urfu-project-81/actions/workflows/ci.yml)
 # Генератор форм на Typescript
 
 [![hexlet-check](https://github.com/Govoruhina/react-urfu-project-81/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Govoruhina/react-urfu-project-81/actions)

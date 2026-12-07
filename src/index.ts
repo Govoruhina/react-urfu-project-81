@@ -1,4 +1,3 @@
-class HexletCode {
-}
+class HexletCode {}
 
 export default HexletCode;
