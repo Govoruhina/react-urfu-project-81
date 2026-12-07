@@ -1,0 +1,27 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "HTML form generator",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Govoruhina/react-urfu-project-81.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Govoruhina/react-urfu-project-81/issues"
+  },
+  "homepage": "https://github.com/Govoruhina/react-urfu-project-81#readme",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
