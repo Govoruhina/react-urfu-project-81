@@ -17,6 +17,11 @@ class FormBuilder<T extends object> {
     const value = String(this.template[name as keyof T]);
     const { as = 'input', ...attributes } = options;
 
+    const labelText = name.charAt(0).toUpperCase() + name.slice(1);
+    const label = new Tag('label', { for: name }, labelText);
+
+    this.fields.push(label.toString());
+
     if (as === 'textarea') {
       const tag = new Tag(
         'textarea',
@@ -40,6 +45,15 @@ class FormBuilder<T extends object> {
 
       this.fields.push(tag.toString());
     }
+  }
+
+  submit(value: string = 'Save'): void {
+    const tag = new Tag('input', {
+      type: 'submit',
+      value,
+    });
+
+    this.fields.push(tag.toString());
   }
 
   toString(): string {

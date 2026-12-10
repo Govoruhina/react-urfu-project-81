@@ -34,7 +34,9 @@ describe('HexletCode.formFor', () => {
 
     expect(form).toBe(
       '<form action="#" method="post">' +
+        '<label for="name">Name</label>' +
         '<input name="name" type="text" value="rob">' +
+        '<label for="job">Job</label>' +
         '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
         '</form>',
     );
@@ -48,7 +50,9 @@ describe('HexletCode.formFor', () => {
 
     expect(form).toBe(
       '<form action="#" method="post">' +
+        '<label for="name">Name</label>' +
         '<input name="name" type="text" value="rob" class="user-input">' +
+        '<label for="job">Job</label>' +
         '<input name="job" type="text" value="hexlet">' +
         '</form>',
     );
@@ -61,6 +65,7 @@ describe('HexletCode.formFor', () => {
 
     expect(form).toBe(
       '<form action="#" method="post">' +
+        '<label for="job">Job</label>' +
         '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
         '</form>',
     );
@@ -77,6 +82,7 @@ describe('HexletCode.formFor', () => {
 
     expect(form).toBe(
       '<form action="#" method="post">' +
+        '<label for="job">Job</label>' +
         '<textarea cols="50" rows="50" name="job">hexlet</textarea>' +
         '</form>',
     );
@@ -88,5 +94,38 @@ describe('HexletCode.formFor', () => {
         f.input('age');
       });
     }).toThrow("Field 'age' does not exist in the template.");
+  });
+
+  it('generates a submit button with default text', () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input('name');
+      f.input('job', { as: 'textarea' });
+      f.submit();
+    });
+
+    expect(form).toBe(
+      '<form action="#" method="post">' +
+        '<label for="name">Name</label>' +
+        '<input name="name" type="text" value="rob">' +
+        '<label for="job">Job</label>' +
+        '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
+        '<input type="submit" value="Save">' +
+        '</form>',
+    );
+  });
+
+  it('generates a submit button with custom text', () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input('name');
+      f.submit('Wow');
+    });
+
+    expect(form).toBe(
+      '<form action="#" method="post">' +
+        '<label for="name">Name</label>' +
+        '<input name="name" type="text" value="rob">' +
+        '<input type="submit" value="Wow">' +
+        '</form>',
+    );
   });
 });

@@ -10,71 +10,54 @@
 
 ## Стек
 
-- JavaScript
+- TypeScript
+- Node.js
+- Vitest
+- Oxlint
+- Oxfmt
+- GitHub Actions
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/Govoruhina/react-urfu-project-81.git
 cd react-urfu-project-81
+nvm use
+make install
+make build
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-
----
-
-<details>
-<summary>Автоматические тесты Хекслета</summary>
-
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
-
-</details>
-
-## О Хекслете
-
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
-
-## Usage
-
-Build the project:
-
-```bash
-npm install
-npm run build
-```
-
-Generate an HTML form:
-
 ```javascript
 import HexletCode from './dist/index.js';
 
-const template = {
-  name: 'rob',
-  job: 'hexlet',
-  gender: 'm',
-};
+const template = { name: 'rob', job: 'hexlet' };
 
-const form = HexletCode.formFor(
-  template,
-  { url: '/users' },
-  (f) => {
-    f.input('name');
-    f.input('job', { as: 'textarea' });
-  },
-);
+const form = HexletCode.formFor(template, { url: '/users' }, (f) => {
+  f.input('name');
+  f.input('job', { as: 'textarea' });
+  f.submit('Save');
+});
 
 console.log(form);
 ```
 
-Result:
+Результат:
 
 ```html
 <form action="/users" method="post">
+  <label for="name">Name</label>
   <input name="name" type="text" value="rob">
+  <label for="job">Job</label>
   <textarea cols="20" rows="40" name="job">hexlet</textarea>
+  <input type="submit" value="Save">
 </form>
+```
+
+## Тестирование
+
+```bash
+make test
+make test-coverage
 ```
