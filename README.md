@@ -37,3 +37,44 @@ cd react-urfu-project-81
 ## О Хекслете
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+
+## Usage
+
+Build the project:
+
+```bash
+npm install
+npm run build
+```
+
+Generate an HTML form:
+
+```javascript
+import HexletCode from './dist/index.js';
+
+const template = {
+  name: 'rob',
+  job: 'hexlet',
+  gender: 'm',
+};
+
+const form = HexletCode.formFor(
+  template,
+  { url: '/users' },
+  (f) => {
+    f.input('name');
+    f.input('job', { as: 'textarea' });
+  },
+);
+
+console.log(form);
+```
+
+Result:
+
+```html
+<form action="/users" method="post">
+  <input name="name" type="text" value="rob">
+  <textarea cols="20" rows="40" name="job">hexlet</textarea>
+</form>
+```

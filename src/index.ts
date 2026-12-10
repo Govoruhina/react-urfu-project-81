@@ -1,4 +1,5 @@
 import Tag from './Tag.js';
+import FormBuilder from './FormBuilder.js';
 
 type FormOptions = {
   url?: string;
@@ -6,17 +7,21 @@ type FormOptions = {
 };
 
 class HexletCode {
-  static formFor(
-    _template: object,
+  static formFor<T extends object>(
+    template: T,
     options: FormOptions,
-    _callback: (form: object) => void,
+    callback: (form: FormBuilder<T>) => void,
   ): string {
     const attributes = {
       action: options.url ?? '#',
       method: options.method ?? 'post',
     };
 
-    return new Tag('form', attributes).toString();
+    const form = new FormBuilder(template);
+
+    callback(form);
+
+    return new Tag('form', attributes, form.toString()).toString();
   }
 }
 
