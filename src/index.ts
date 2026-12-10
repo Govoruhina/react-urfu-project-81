@@ -13,8 +13,8 @@ class HexletCode {
     callback: (form: FormBuilder<T>) => void,
   ): string {
     const attributes = {
-      action: options.url ?? '#',
       method: options.method ?? 'post',
+      action: options.url ?? '#',
     };
 
     const form = new FormBuilder(template);

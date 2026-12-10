@@ -11,19 +11,19 @@ describe('HexletCode.formFor', () => {
   it('generates an empty form', () => {
     const form = HexletCode.formFor(template, {}, () => undefined);
 
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe('<form method="post" action="#"></form>');
   });
 
   it('generates a form with a custom URL', () => {
     const form = HexletCode.formFor(template, { url: '/users' }, () => undefined);
 
-    expect(form).toBe('<form action="/users" method="post"></form>');
+    expect(form).toBe('<form method="post" action="/users"></form>');
   });
 
   it('generates a form with a custom method', () => {
     const form = HexletCode.formFor(template, { method: 'get' }, () => undefined);
 
-    expect(form).toBe('<form action="#" method="get"></form>');
+    expect(form).toBe('<form method="get" action="#"></form>');
   });
 
   it('generates input and textarea fields', () => {
@@ -33,7 +33,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post">' +
+      '<form method="post" action="#">' +
         '<label for="name">Name</label>' +
         '<input name="name" type="text" value="rob">' +
         '<label for="job">Job</label>' +
@@ -49,7 +49,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post">' +
+      '<form method="post" action="#">' +
         '<label for="name">Name</label>' +
         '<input name="name" type="text" value="rob" class="user-input">' +
         '<label for="job">Job</label>' +
@@ -64,7 +64,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post">' +
+      '<form method="post" action="#">' +
         '<label for="job">Job</label>' +
         '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
         '</form>',
@@ -81,7 +81,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post">' +
+      '<form method="post" action="#">' +
         '<label for="job">Job</label>' +
         '<textarea cols="50" rows="50" name="job">hexlet</textarea>' +
         '</form>',
@@ -104,7 +104,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post">' +
+      '<form method="post" action="#">' +
         '<label for="name">Name</label>' +
         '<input name="name" type="text" value="rob">' +
         '<label for="job">Job</label>' +
@@ -121,7 +121,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post">' +
+      '<form method="post" action="#">' +
         '<label for="name">Name</label>' +
         '<input name="name" type="text" value="rob">' +
         '<input type="submit" value="Wow">' +

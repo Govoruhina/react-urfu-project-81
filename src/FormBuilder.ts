@@ -2,8 +2,11 @@ import Tag from './Tag.js';
 
 type Attributes = Record<string, string | number>;
 
-type InputOptions = Attributes & {
+type InputOptions = {
+  [key: string]: string | number | Attributes | undefined;
   as?: 'input' | 'textarea';
+  label?: string;
+  labelHtml?: Attributes;
 };
 
 type Field =
@@ -12,6 +15,8 @@ type Field =
       name: string;
       value: string;
       attributes: Attributes;
+      label: string;
+      labelHtml: Attributes;
     }
   | { type: 'submit'; value: string };
 
@@ -24,8 +29,8 @@ function renderField(field: Field): string {
   }
 
   const { name, value, attributes } = field;
-  const labelText = name.charAt(0).toUpperCase() + name.slice(1);
-  const label = new Tag('label', { for: name }, labelText).toString();
+
+  const label = new Tag('label', { for: name, ...field.labelHtml }, field.label).toString();
 
   if (field.type === 'textarea') {
     return (
@@ -33,15 +38,7 @@ function renderField(field: Field): string {
     );
   }
 
-  return (
-    label +
-    new Tag('input', {
-      name,
-      type: 'text',
-      value,
-      ...attributes,
-    }).toString()
-  );
+  return label + new Tag('input', { name, type: 'text', value, ...attributes }).toString();
 }
 
 class FormBuilder<T extends object> {
@@ -55,9 +52,22 @@ class FormBuilder<T extends object> {
     }
 
     const value = String(this.template[name as keyof T]);
-    const { as = 'input', ...attributes } = options;
 
-    this.fields = [...this.fields, { type: as, name, value, attributes }];
+    const {
+      as = 'input',
+      label = name.charAt(0).toUpperCase() + name.slice(1),
+      labelHtml = {},
+      ...rest
+    } = options;
+
+    const attributes = Object.fromEntries(
+      Object.entries(rest).filter(
+        (entry): entry is [string, string | number] =>
+          typeof entry[1] === 'string' || typeof entry[1] === 'number',
+      ),
+    );
+
+    this.fields = [...this.fields, { type: as, name, value, attributes, label, labelHtml }];
   }
 
   submit(value: string = 'Save'): void {
